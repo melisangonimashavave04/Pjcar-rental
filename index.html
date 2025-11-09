@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ Car Rental - Quality & Affordable Vehicles</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header styles */
+        header {
+            background: linear-gradient(to right, #1a2a6c, #2a3a7c);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .logo span {
+            color: #ffcc00;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        /* Hero section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1486496572940-2bb2341fdbdf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ffcc00;
+            color: #333;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #e6b800;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Section styles */
+        section {
+            padding: 60px 0;
+        }
+        
+        section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1a2a6c;
+            font-size: 2.2rem;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #ffcc00;
+        }
+        
+        /* About section */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Cars section */
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .car-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .car-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .car-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .car-card:hover .car-image img {
+            transform: scale(1.1);
+        }
+        
+        .car-info {
+            padding: 20px;
+        }
+        
+        .car-info h3 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+        }
+        
+        .car-features {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .car-features li {
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .car-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .car-price {
+            font-weight: bold;
+            color: #1a2a6c;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+        
+        /* Pricing table */
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .pricing-table th, .pricing-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .pricing-table th {
+            background-color: #1a2a6c;
+            color: white;
+        }
+        
+        .pricing-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .pricing-table tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .special-offer {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #ffcc00;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        /* Contact section */
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .contact-details, .location {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-details h3, .location h3 {
+            color: #1a2a6c;
+            margin-bottom: 20px;
+        }
+        
+        .contact-details p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-details i {
+            margin-right: 10px;
+            color: #ffcc00;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1a2a6c;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: #ffcc00;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            section {
+                padding: 40px 0;
+            }
+            
+            .cars-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Car gallery styles */
+        .car-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 40px 0;
+            justify-content: center;
+        }
+        
+        .gallery-item {
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">PJ<span>CAR RENTAL</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#cars">Our Fleet</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to PJ Car Rental</h1>
+            <p>The home of the best and affordable cars in Mutare</p>
+            <a href="#cars" class="btn">View Our Fleet</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Our History</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Your Trusted Car Rental Partner Since 2010</h3>
+                    <p>PJ Car Rental was established in 2010 with a vision to provide reliable and affordable transportation solutions to the people of Mutare and surrounding areas. What started as a small business with just three vehicles has grown into one of the most trusted car rental services in the region.</p>
+                    <p>Over the years, we've built our reputation on transparency, excellent customer service, and maintaining our fleet to the highest standards. We understand that your journey matters, which is why we go the extra mile to ensure you have a comfortable and hassle-free experience.</p>
+                    
+                    <div class="car-gallery">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Our Rental Office">
+                        </div>
+                       
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="PJ Car Rental Office">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cars Section -->
+    <section id="cars" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">Our Fleet</h2>
+            <p style="text-align: center; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">We offer a diverse selection of well-maintained vehicles to suit every need and budget. Each car in our fleet undergoes regular maintenance and thorough inspections to ensure your safety and comfort.</p>
+            
+            <div class="cars-grid">
+                <!-- Car 1 -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Toyota Aqua">
+                    </div>
+                    <div class="car-info">
+                        <h3>Toyota Aqua</h3>
+                        <p>A compact hybrid perfect for city driving with excellent fuel efficiency.</p>
+                        <ul class="car-features">
+                            <li>✓ Excellent fuel economy (30+ km/l)</li>
+                            <li>✓ Smooth hybrid driving experience</li>
+                            <li>✓ Compact size for easy parking</li>
+                            <li>✓ Modern interior features</li>
+                        </ul>
+                        <div class="car-price">$45 per day</div>
+                    </div>
+                </div>
+                
+                <!-- Car 2 -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Suzuki Swift">
+                    </div>
+                    <div class="car-info">
+                        <h3>Suzuki Swift</h3>
+                        <p>A reliable and economical compact car ideal for daily commuting.</p>
+                        <ul class="car-features">
+                            <li>✓ Great value for money</li>
+                            <li>✓ Easy to maneuver in traffic</li>
+                            <li>✓ Comfortable for up to 5 passengers</li>
+                            <li>✓ Low maintenance costs</li>
+                        </ul>
+                        <div class="car-price">$30 per day</div>
+                    </div>
+                </div>
+
+                <!-- Car 4 -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1351&q=80" alt="Toyota Fortuner">
+                    </div>
+                    <div class="car-info">
+                        <h3>Toyota Fortuner</h3>
+                        <p>A premium SUV offering comfort, space, and capability.</p>
+                        <ul class="car-features">
+                            <li>✓ Luxurious and spacious interior</li>
+                            <li>✓ Advanced safety features</li>
+                            <li>✓ Powerful performance on and off-road</li>
+                            <li>✓ Seating for 7 passengers</li>
+                        </ul>
+                        <div class="car-price">$200 per day</div>
+                    </div>
+                </div>
+                
+                <!-- Car 5 -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Ford Raptor">
+                    </div>
+                    <div class="car-info">
+                        <h3>Ford Raptor</h3>
+                        <p>A high-performance off-road truck with exceptional capabilities.</p>
+                        <ul class="car-features">
+                            <li>✓ Extreme off-road performance</li>
+                            <li>✓ Powerful turbocharged engine</li>
+                            <li>✓ Advanced suspension system</li>
+                            <li>✓ Aggressive and stylish design</li>
+                        </ul>
+                        <div class="car-price">$200 per day</div>
+                    </div>
+                </div>
+                
+                <!-- Car 6 -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Mitsubishi Pajero">
+                    </div>
+                    <div class="car-info">
+                        <h3>Mitsubishi Pajero</h3>
+                        <p>A reliable and capable SUV known for its durability.</p>
+                        <ul class="car-features">
+                            <li>✓ Proven reliability and durability</li>
+                            <li>✓ Excellent off-road capabilities</li>
+                            <li>✓ Comfortable long-distance cruiser</li>
+                            <li>✓ Generous cargo space</li>
+                        </ul>
+                        <div class="car-price">$150 per day</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="container">
+            <h2 class="section-title">Rental Pricing</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Our transparent pricing with no hidden fees. All prices include basic insurance.</p>
+            
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th>Type of Car</th>
+                        <th>Price Per Day</th>
+                        <th>Weekly Rate (5+ days)</th>
+                        <th>Monthly Rate (20+ days)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Toyota Aqua</td>
+                        <td>$45</td>
+                        <td>$280</td>
+                        <td>$950</td>
+                    </tr>
+                    <tr>
+                        <td>Suzuki Swift</td>
+                        <td>$30</td>
+                        <td>$180</td>
+                        <td>$650</td>
+                    </tr>
+                  
+                    <tr>
+                        <td>Toyota Fortuner</td>
+                        <td>$200</td>
+                        <td>$1,150</td>
+                        <td>$3,600</td>
+                    </tr>
+                    <tr>
+                        <td>Ford Raptor</td>
+                        <td>$200</td>
+                        <td>$1,150</td>
+                        <td>$3,600</td>
+                    </tr>
+                    <tr>
+                        <td>Mitsubishi Pajero</td>
+                        <td>$150</td>
+                        <td>$850</td>
+                        <td>$2,700</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="special-offer">
+                <p>* SPECIAL OFFERS: 15% discount on all rentals on Sundays!</p>
+            </div>
+            
+            <div class="car-gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Car Interior">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Car Exterior">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Car Dashboard">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            
+            <div class="contact-info">
+                <div class="contact-details">
+                    <h3>Get In Touch</h3>
+                    <p><i>📞</i> Phone: +263 77 987 6543</p>
+                    <p><i>✉</i> Email: info@pjcarrental.co.zw</p>
+                    <p><i>🕒</i> Opening Hours: Mon-Sun 7:00 AM - 9:00 PM</p>
+                    <p>Any queries or complaints? Please don't hesitate to contact our friendly manager who will be happy to assist you.</p>
+                
+                <div class="location">
+                    <h3>Our Location</h3>
+                    <p><i>📍</i> 35 Sali Avenue, Mutare, Zimbabwe</p>
+                    <p>We're conveniently located in the heart of Mutare, easily accessible from all major routes. Ample parking available for customers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>PJ Car Rental</h3>
+                    <p>Your trusted partner for quality and affordable car rentals in Mutare since 2010.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#home" style="color: white; text-decoration: none;">Home</a></li>
+                        <li><a href="#about" style="color: white; text-decoration: none;">About Us</a></li>
+                        <li><a href="#cars" style="color: white; text-decoration: none;">Our Cars</a></li>
+                        <li><a href="#pricing" style="color: white; text-decoration: none;">Pricing</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>35 Sali Avenue, Mutare</p>
+                    <p>+263 77 987 6543</p>
+                    <p>info@pjcarrental.co.zw</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 PJ Car Rental. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
